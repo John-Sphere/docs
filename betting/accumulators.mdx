@@ -1,0 +1,98 @@
+---
+title: "Building and Placing Accumulator Bets on BlockBet"
+sidebarTitle: "Accumulators"
+description: "Combine two or more picks into a single accumulator bet, multiply odds together for a bigger payout, and place it with one USDC stake on Arc Testnet."
+---
+
+An accumulator (or "multiple") lets you combine picks from several different matches into a single bet. The odds for each leg multiply together, which can produce a much larger potential payout than placing the same selections individually — but every leg must win for the bet to pay out.
+
+---
+
+## How Accumulators Work
+
+When you place an accumulator, you stake one amount against a **combined odds** figure that is the product of every individual leg's odds.
+
+For example, three picks with odds of **1.80 × 2.10 × 1.65 = 6.24x** combined. A $20 stake on this accumulator gives a potential return of **$124.80 USDC**.
+
+<Warning>
+  If even one leg loses, the entire accumulator is lost. All legs must win for any payout to be made.
+</Warning>
+
+---
+
+## Building an Accumulator
+
+<Steps>
+  <Step title="Add at least two picks">
+    Browse the Football page and click odds boxes on two or more different matches. Each selected box highlights in gold. Your picks appear in the Bet slip tab at the bottom-right of the screen.
+  </Step>
+  <Step title="Open the bet slip">
+    Click the **Bet slip** tab to open the panel.
+  </Step>
+  <Step title="Switch to Multiple mode">
+    Click the **Multiple** tab at the top of the bet slip panel. The view changes to show all your picks listed together with their individual odds.
+  </Step>
+  <Step title="Review the combined odds">
+    The **Combined odds** figure at the bottom of the panel shows the product of all leg odds, for example `6.24x`. This updates automatically whenever you add or remove a pick.
+  </Step>
+  <Step title="Set your stake">
+    Click a quick-stake button (`$10`, `$20`, `$50`, or `$100`) or type a custom USDC amount in the input field. One stake covers all legs — there is no per-leg amount in Multiple mode. The **Potential win** line updates live: `stake × combined odds`.
+  </Step>
+</Steps>
+
+<Note>
+  A minimum of **2 legs** is required to place an accumulator. The **Place multiple** button is disabled and a notice is shown if you have fewer than two picks in the slip.
+</Note>
+
+---
+
+## Placing the Accumulator
+
+<Steps>
+  <Step title="Check for sync warnings">
+    If any pick shows a **Syncing to chain** notice, wait until it clears before continuing. Placing while a leg is unsynced will be blocked.
+  </Step>
+  <Step title="Click Place multiple">
+    Click the **Place multiple** button in the panel footer.
+  </Step>
+  <Step title="Approve USDC in MetaMask">
+    MetaMask opens with a **USDC approval** transaction. This authorises the BlockBet contract to spend your stake. Confirm it.
+  </Step>
+  <Step title="Confirm the placeAccumulator transaction">
+    MetaMask opens a second time with the **placeAccumulator** contract call. Confirm it. Once mined, the slip clears and a success notification shows the number of legs and the combined odds.
+  </Step>
+</Steps>
+
+<Note>
+  Like single bets, every accumulator requires **two MetaMask confirmations**: the USDC approval followed by the `placeAccumulator` transaction. Do not close MetaMask between the two prompts.
+</Note>
+
+---
+
+## Monitoring Your Accumulator
+
+After placing, your accumulator appears in **My Bets** under the **Open bets** tab. Each leg is listed individually so you can track which ones have settled.
+
+| Leg status | Meaning |
+|---|---|
+| **Pending** | The match hasn't finished yet. |
+| **Won** | This leg's result matched your pick. |
+| **Lost** | This leg's result did not match — the whole accumulator is lost. |
+
+Once all legs have resolved and the accumulator has won, the bet moves to the **Bet history** tab with a **Won — unclaimed** badge. See [Claiming Winnings](/betting/claiming-winnings) for instructions on collecting your payout.
+
+---
+
+## Tips for Accumulators
+
+<Tip>
+  Add picks from matches at different kickoff times — legs from already-live matches are valid as long as their `chainMatchId` has synced. The "Syncing to chain" notice tells you instantly if a leg isn't ready.
+</Tip>
+
+<Tip>
+  To remove a single leg from your accumulator, click the **×** on that pick card inside the Multiple view. The combined odds recalculate immediately.
+</Tip>
+
+<Warning>
+  You cannot mix picks: once you click **Place multiple**, all picks in the slip are submitted as one accumulator. If you want some picks as singles and others as an accumulator, place the singles first (in Single mode), then switch to Multiple for the remainder.
+</Warning>

@@ -1,0 +1,164 @@
+---
+title: "Troubleshoot Common BlockBet Wallet and Betting Issues"
+sidebarTitle: "Troubleshooting"
+description: "Step-by-step fixes for wallet connection problems, wrong network warnings, failed bets, empty bet history, and unclaimed winnings on BlockBet."
+---
+
+Most problems on BlockBet fall into one of a few categories: the wrong network is active in MetaMask, the wallet session has drifted out of sync, a transaction was rejected or ran out of funds, or the chain data simply needs more time to load. Work through the relevant section below to get back on track.
+
+<Note>
+  All USDC on BlockBet is **test currency** — no real funds are at risk. If something goes wrong you can always reload the page and start fresh.
+</Note>
+
+<AccordionGroup>
+
+  <Accordion title="'Wrong network' banner appears — how to switch to Arc Testnet">
+    This banner means MetaMask is connected to a different network than Arc Testnet (Chain ID 5042002). BlockBet cannot send transactions on any other chain.
+
+    **Quickest fix — use the in-app prompt:**
+    1. Click the network prompt or the **Switch network** button that appears in the BlockBet header.
+    2. MetaMask will open and ask you to switch. Approve the request.
+    3. The banner disappears and the app reloads automatically.
+
+    **Manual fix — add Arc Testnet in MetaMask:**
+    1. Open MetaMask and go to **Settings → Networks → Add a network**.
+    2. Enter the following details:
+
+    | Field | Value |
+    |---|---|
+    | Network Name | Arc Testnet |
+    | New RPC URL | https://rpc.testnet.arc.io |
+    | Chain ID | 5042002 |
+    | Currency Symbol | USDC |
+    | Block Explorer URL | https://testnet.arcscan.app |
+
+    3. Click **Save**, then select Arc Testnet from the network dropdown.
+    4. Return to BlockBet — the banner should be gone.
+
+    <Warning>
+      Do not confuse Arc Testnet (Chain ID **5042002**) with older Arc network configurations. Using the wrong Chain ID will cause all transactions to fail.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Wallet won't connect — steps to diagnose and fix">
+    If clicking **Connect wallet** does nothing, opens MetaMask but then fails, or returns an error, work through these steps in order:
+
+    **1. Confirm MetaMask is installed**
+    BlockBet supports MetaMask only. If MetaMask is not installed, clicking Connect wallet opens `metamask.io/download/` automatically. Install the extension, restart your browser, and try again.
+
+    **2. Check you are on Arc Testnet**
+    Even before connecting, if MetaMask is on a different network the connection may silently fail. Open MetaMask and switch to Arc Testnet manually (see the network details above).
+
+    **3. Check for a pending MetaMask request**
+    MetaMask sometimes queues a connection request without surfacing a popup. Click the MetaMask extension icon to see if a pending **Connect** or **Switch network** request is waiting for your approval.
+
+    **4. Reload the page**
+    BlockBet stores your connection state in `localStorage` under the key `bb_wallet`. A stale entry can cause the app to attempt a silent reconnect that fails without showing an error. A full page reload clears the in-flight state and triggers a clean reconnect attempt.
+
+    **5. Disconnect and reconnect in MetaMask**
+    In MetaMask, go to the connected sites list (three-dot menu → **Connected sites**), remove BlockBet, then click **Connect wallet** again in the app.
+
+    **6. Try a different browser profile**
+    MetaMask conflicts with some browser extensions. Test in a clean profile or incognito window (with the MetaMask extension allowed in incognito).
+  </Accordion>
+
+  <Accordion title="Bet fails with a MetaMask error">
+    A failed bet usually has one of the following causes:
+
+    **Insufficient USDC balance**
+    The most common reason. Your USDC balance must cover the full stake amount. Check the balance shown in the BlockBet header. If it reads `0.00`, use the Arc Testnet faucet to obtain test USDC before trying again.
+
+    **Transaction rejected by you**
+    If you clicked **Reject** on either of the two MetaMask popups (the USDC approval or the placeBet call), the bet is cancelled. No funds are lost. Open your bet slip again and click **Place** when you're ready to confirm both popups.
+
+    **Network or RPC error**
+    Arc Testnet's public RPC can occasionally return errors during congestion. Wait a few seconds and try again. If the error persists, check whether https://testnet.arcscan.app is reachable — if the explorer is also down, the network may be temporarily unavailable.
+
+    **Match still syncing to chain**
+    The Place button is disabled while a match shows **"Syncing to chain"**. Wait 30–60 seconds for the match to be recorded on-chain, then try again.
+
+    <Tip>
+      After a failed bet, your USDC balance is unchanged — the approval transaction only authorises the spend; funds only move when the `placeBet` transaction succeeds.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="'Syncing to chain' persists on a pick">
+    The **"Syncing to chain"** label means the match has been added to the BlockBet interface but its on-chain record hasn't been confirmed yet. The Place button stays disabled until the match is live on the contract.
+
+    **What to do:**
+    1. Wait **30–60 seconds** — new matches are written to the contract in batches and confirmation takes a moment.
+    2. If the label is still showing after a minute, **refresh the page**. The app will re-fetch match data from the contract on load.
+    3. Your pick in the bet slip is preserved after a refresh — you do not need to re-select the match.
+    4. If the issue continues beyond a few minutes, the match may not yet be available on the current contract deployment. Check back shortly or try a different match.
+
+    <Note>
+      "Syncing to chain" is not a wallet or MetaMask issue — it means the app is waiting on the smart contract, not on your connection.
+    </Note>
+  </Accordion>
+
+  <Accordion title="My Bets page is empty or not loading">
+    The My Bets page reads your history directly from blockchain event logs. Several things can cause it to appear empty or stuck:
+
+    **Wallet not connected**
+    My Bets requires an active wallet connection. If you see "Connect your wallet to see your bets", click **Connect wallet** and approve the MetaMask prompt.
+
+    **Data is still loading from the chain**
+    The app scans up to 20,000 blocks of history in 1,000-block chunks, one chunk at a time. While this is running, the page shows "Loading your bets from the chain…". This is normal — leave the page open and it will complete. Do not navigate away mid-load.
+
+    **Bets are not visible yet**
+    If you placed a bet very recently, the transaction may not have been included in a confirmed block yet. Wait 30 seconds and click **Refresh**.
+
+    **Connected with the wrong wallet address**
+    Bet history is filtered to the currently connected address. If you switched accounts in MetaMask, the page shows bets for the new account only. Switch back to the address you used when placing bets.
+
+    **Transient RPC error during load**
+    Occasionally a chunk query fails silently. Click the **Refresh** button in the top-right of the My Bets page to retry the full load.
+  </Accordion>
+
+  <Accordion title="Claimed winnings are not showing in my wallet">
+    After clicking **Claim winnings** and confirming in MetaMask, the USDC transfer is submitted as an on-chain transaction. It does not appear instantly.
+
+    **Steps to verify:**
+    1. **Wait for confirmation** — Arc Testnet transactions typically confirm within a few seconds to a minute, but can be slower under load.
+    2. **Check the explorer** — go to [https://testnet.arcscan.app](https://testnet.arcscan.app) and paste your wallet address into the search bar. Find the claim transaction and confirm its status shows **Success**.
+    3. **Refresh your MetaMask balance** — MetaMask does not always update token balances instantly. Open the MetaMask extension and click the circular refresh icon next to your USDC token, or toggle the network off and back on to force a refresh.
+    4. **Reload BlockBet** — the header balance is refreshed automatically after a successful claim. If it hasn't updated, reload the page; the app will re-read your balance from the contract.
+
+    <Warning>
+      If the explorer shows the claim transaction as **Failed**, it means the contract rejected the claim. This can happen if the bet was already claimed, or if you are connected with a different address than the one that placed the bet. Check the My Bets page — a status of **Claimed** means the funds were already paid out in a prior transaction.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Combined odds show '--' in Multiple mode">
+    The combined odds display reads `--` when there are **fewer than 2 picks** in the bet slip while you are in Multiple mode. The accumulator feature requires a minimum of 2 legs.
+
+    **To fix this:**
+    1. Return to the match list and click at least **two odds boxes** from different matches.
+    2. Open the bet slip — your picks appear as a list.
+    3. Make sure the **Multiple** tab is selected (not Single).
+    4. Combined odds will calculate and display as soon as 2 or more valid picks are present.
+
+    Note that picks flagged **"Syncing to chain"** are included in the odds calculation but the **Place multiple** button stays disabled until every pick is confirmed on-chain.
+
+    <Note>
+      System bets (e.g. "any 3 of 5 legs") are not yet available on BlockBet. Use Single or Multiple mode for now.
+    </Note>
+  </Accordion>
+
+  <Accordion title="MetaMask shows 'Nonce too high' or a similar RPC error">
+    This error means MetaMask's local transaction counter is out of sync with what the Arc Testnet node expects. It most commonly happens after the testnet is reset, or after a long period of inactivity.
+
+    **Fix — reset your MetaMask account for Arc Testnet:**
+    1. In MetaMask, click the account avatar (top-right) and go to **Settings**.
+    2. Navigate to **Advanced**.
+    3. Click **Clear activity and nonce data** (sometimes labelled **Reset account**).
+    4. Confirm the reset.
+
+    <Warning>
+      Resetting your account clears MetaMask's local transaction history and resets the nonce counter. It does **not** affect your on-chain balances, bets, or any data stored in the blockchain — those are unaffected. You will simply lose the local pending transaction list in MetaMask's UI.
+    </Warning>
+
+    After resetting, reload BlockBet and try your transaction again. If the nonce error returns, make sure you are on Arc Testnet (Chain ID 5042002) and not a cached version of a previous testnet network with the same name.
+  </Accordion>
+
+</AccordionGroup>

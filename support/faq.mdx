@@ -1,0 +1,129 @@
+---
+title: "BlockBet Frequently Asked Questions and Help Guide"
+sidebarTitle: "FAQ"
+description: "Find answers to common questions about wallets, test USDC, placing bets, accumulator odds, claiming payouts, and how BlockBet works."
+---
+
+BlockBet is a decentralised football betting DApp running on Arc Testnet. Whether you're wondering how to get started, why MetaMask shows two popups, or how to collect your winnings, you'll find straight answers to the most common questions below.
+
+<Note>
+  All currency on BlockBet is **test USDC** — no real money is ever at risk. The platform is designed for testnet experimentation only.
+</Note>
+
+<AccordionGroup>
+
+  <Accordion title="What is BlockBet?">
+    BlockBet is a decentralised betting application built on the **Arc Testnet** blockchain. You pick the outcome of virtual, simulated football matches — Home win, Draw, or Away win — and stake test USDC. The smart contract records every bet on-chain, settles the result, and holds your winnings until you claim them. Because everything runs on a public blockchain, your bet history and payouts are transparent and verifiable by anyone.
+  </Accordion>
+
+  <Accordion title="Is BlockBet using real money?">
+    No. BlockBet runs entirely on Arc Testnet, and the USDC used on the platform is **test currency with no real-world value**. You cannot deposit or withdraw real funds. The matches are also virtual and simulated — they do not reflect actual football fixtures or results. The platform exists purely for learning and testing on-chain betting mechanics.
+  </Accordion>
+
+  <Accordion title="Which wallet do I need?">
+    BlockBet supports **MetaMask only**. Coinbase Wallet, WalletConnect, and other wallet providers are not compatible with the current version of the app.
+
+    You need MetaMask configured for the **Arc Testnet** network:
+
+    | Setting | Value |
+    |---|---|
+    | Network Name | Arc Testnet |
+    | Chain ID | 5042002 |
+    | RPC URL | https://rpc.testnet.arc.io |
+    | Block Explorer | https://testnet.arcscan.app |
+
+    When you click **Connect wallet** for the first time, BlockBet will prompt MetaMask to add or switch to Arc Testnet automatically. If that prompt doesn't appear, you can add the network manually using the details above.
+  </Accordion>
+
+  <Accordion title="How do I get test USDC?">
+    Test USDC is available from the Arc Testnet faucet. Visit the Arc documentation or community channels for the current faucet link, as faucet URLs change periodically. Once you receive test USDC, it appears in MetaMask under the USDC token contract address `0x3600000000000000000000000000000000000000` (6 decimals). Your current balance is displayed in the BlockBet header after you connect your wallet.
+
+    <Tip>
+      If your USDC balance shows as `0.00` after receiving tokens, click **Refresh** in the header or reconnect your wallet to trigger a balance update.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Why do I see two MetaMask popups when placing a bet?">
+    Placing a bet on BlockBet requires two separate on-chain transactions, so MetaMask will show you **two approval popups in sequence**:
+
+    1. **USDC Approve** — You authorise the BlockBet smart contract to spend the USDC amount you're staking. This is a standard ERC-20 approval step required before any token transfer.
+    2. **Place Bet (or Place Accumulator)** — The contract records your selection and locks in your stake.
+
+    Both transactions must be confirmed for your bet to be placed. If you reject either popup, the bet will not go through and you will not lose any funds.
+  </Accordion>
+
+  <Accordion title="What does 'Syncing to chain' mean?">
+    When you see **"Syncing to chain"** on a pick in your bet slip, it means the match you selected has been added to the BlockBet app but has not yet been recorded on the Arc Testnet blockchain. The Place button is disabled for that pick until the match is confirmed on-chain.
+
+    Simply wait 30–60 seconds and the status will update automatically. If it persists, refresh the page. You do not need to remove and re-add your pick.
+  </Accordion>
+
+  <Accordion title="How do odds work on BlockBet?">
+    Odds on BlockBet are displayed as **decimal multipliers** (e.g. `2.50`). Your potential payout is calculated as:
+
+    ```
+    Potential win = Stake × Odds
+    ```
+
+    For example, a 20 USDC stake at odds of 2.50 returns 50 USDC if your pick wins.
+
+    For accumulator (multiple) bets, the combined odds are all individual leg odds multiplied together:
+
+    ```
+    Combined odds = Leg 1 odds × Leg 2 odds × … × Leg N odds
+    ```
+
+    Combined odds are stored on-chain as basis points (multiplied by 10,000) to keep arithmetic in integer precision. The app converts them back to a decimal for display.
+  </Accordion>
+
+  <Accordion title="What is an accumulator bet?">
+    An accumulator (also called a **multiple**) lets you chain two or more match picks into a single bet. Your stake is multiplied by the **combined odds** of all legs, so the potential payout is much larger than any individual pick.
+
+    The catch: **every single leg must win**. If even one leg loses, the entire accumulator is settled as lost and you receive nothing back.
+
+    To place a multiple on BlockBet:
+    1. Add at least **2 picks** to your bet slip.
+    2. Switch the bet slip to **Multiple** mode.
+    3. Enter your stake and click **Place multiple**.
+
+    The combined odds and potential payout update live as you add or remove picks.
+  </Accordion>
+
+  <Accordion title="How do I claim my winnings?">
+    Winnings are **not paid out automatically**. After a match is resolved, you need to claim them manually:
+
+    1. Go to the **My Bets** page.
+    2. Find any bet with the status **Won — unclaimed**.
+    3. Click **Claim winnings** on that card.
+    4. Confirm the transaction in MetaMask.
+
+    Once the transaction confirms, the USDC is transferred to your wallet and the bet status changes to **Claimed**. Your header balance updates automatically after a successful claim.
+
+    <Warning>
+      You must be connected with the same wallet address that placed the original bet. Winnings can only be claimed by the original bettor.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Why is My Bets page loading slowly?">
+    My Bets reads your entire bet history directly from the **Arc Testnet blockchain event log**. To stay within the RPC's request limits, the app queries the chain in chunks of 1,000 blocks at a time, looking back up to 20,000 blocks. It also sends these chunk queries **one at a time** rather than all at once, because the Arc public RPC rate-limits burst requests.
+
+    This means loading can take several seconds, especially if you have many bets spread across a lot of blocks. This is expected behaviour — the page will populate as each chunk completes. Click **Refresh** to manually re-trigger the load at any time.
+
+    <Tip>
+      The loading message "Loading your bets from the chain…" means the process is active. Leave the page open and it will finish.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="What happens if one leg of my accumulator loses?">
+    If **any leg** of your accumulator loses, the entire bet is lost. You will see the overall status change to **Lost** on the My Bets page. Individual legs show their own result (Won / Lost / Pending) so you can see exactly which pick ended your accumulator.
+
+    There is no partial payout for accumulators — it is all-or-nothing.
+  </Accordion>
+
+  <Accordion title="Can I cancel a bet after placing it?">
+    No. Once you confirm both MetaMask transactions and the bet is recorded on-chain, it is **final and cannot be cancelled or modified**. This is an inherent property of smart contract-based betting — the contract holds the stake until the match resolves, at which point it either returns winnings to the winner or retains the stake.
+
+    Double-check your selection, stake, and odds in the bet slip before confirming the second MetaMask popup.
+  </Accordion>
+
+</AccordionGroup>

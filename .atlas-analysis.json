@@ -1,0 +1,83 @@
+{
+  "projectType": "saas",
+  "projectName": "BlockBet",
+  "projectDescription": "A decentralized football betting DApp on Arc Testnet where users bet with USDC on live virtual matches across six leagues, with transparent odds and instant on-chain payouts.",
+  "theme": "almond",
+  "primaryColor": "#C9A24B",
+  "lightColor": "#E0BE6C",
+  "darkColor": "#0A1D12",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "wallet-setup"
+            ]
+          },
+          {
+            "group": "How It Works",
+            "pages": [
+              "how-it-works/overview",
+              "how-it-works/odds-explained",
+              "how-it-works/bet-types",
+              "how-it-works/payouts"
+            ]
+          },
+          {
+            "group": "Placing Bets",
+            "pages": [
+              "betting/browsing-matches",
+              "betting/bet-slip",
+              "betting/accumulators",
+              "betting/claiming-winnings"
+            ]
+          },
+          {
+            "group": "Leagues & Matches",
+            "pages": [
+              "leagues/overview",
+              "leagues/match-history",
+              "leagues/league-table"
+            ]
+          },
+          {
+            "group": "Support",
+            "pages": [
+              "support/faq",
+              "support/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Live virtual football matches across six leagues (Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Saudi Pro League)",
+    "Bet with USDC on Home / Draw / Away outcomes",
+    "Single bets and accumulator (multiple) bets",
+    "Transparent on-chain odds derived from real club ratings",
+    "Instant payout claiming directly from the smart contract",
+    "Live match scores, events timeline, and match statistics",
+    "League table standings updated in real time",
+    "Full bet history readable directly from the blockchain",
+    "MetaMask wallet integration on Arc Testnet",
+    "Bet slip panel with quick-stake buttons and potential-win calculator"
+  ],
+  "publicApiSurface": [
+    "placeBet(matchId, prediction, amount) — place a single USDC bet on a match",
+    "claimWinnings(matchId) — claim winnings for a resolved single bet",
+    "placeAccumulator(matchIds[], predictions[], combinedOddsBps, amount) — place a multi-leg accumulator bet",
+    "claimAccumulator(accumulatorId) — claim winnings for a resolved accumulator",
+    "checkAccumulatorOutcome(accumulatorId) — check whether an accumulator has won, lost, or is pending",
+    "getMatch(matchId) — read match details from the contract",
+    "bets(matchId, address) — read a user's bet record for a specific match",
+    "accumulators(accumulatorId) — read accumulator data",
+    "BetPlaced event — emitted when a single bet is confirmed on-chain",
+    "AccumulatorPlaced event — emitted when a multi-leg bet is confirmed on-chain"
+  ]
+}

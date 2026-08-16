@@ -1,0 +1,103 @@
+---
+title: "Claiming Your Winnings After a Match Resolves"
+sidebarTitle: "Claim Winnings"
+description: "Winnings are not sent automatically — find your won bets on the My Bets page and claim them manually with a single MetaMask transaction on Arc Testnet."
+---
+
+BlockBet does not push winnings to your wallet automatically. After a match finishes and the result is written to the smart contract, you must visit the **My Bets** page and claim each winning bet yourself. The USDC arrives in your wallet as soon as the claim transaction confirms.
+
+---
+
+## Before You Start
+
+Your wallet must be connected to view My Bets. If it isn't, the page shows a **Connect wallet** prompt — click it and approve the connection in MetaMask before continuing.
+
+---
+
+## Understanding the My Bets Page
+
+The My Bets page reads your full bet history directly from the Arc blockchain, so the data is always accurate. It may take a moment to load while event logs are scanned.
+
+The page has two tabs:
+
+<Tabs>
+  <Tab title="Open bets">
+    Shows all bets — both single and accumulator — that have not yet resolved. Matches still in progress appear here.
+  </Tab>
+  <Tab title="Bet history">
+    Shows all resolved bets. This is where you find won bets that are ready to claim, alongside lost bets and previously claimed payouts.
+  </Tab>
+</Tabs>
+
+### Status Labels
+
+Every bet card carries a status badge that tells you exactly where that bet stands.
+
+| Badge | Meaning |
+|---|---|
+| **Pending** | The match hasn't finished yet. No action needed. |
+| **Won — unclaimed** | The match is resolved and you won. Click **Claim winnings** to collect your USDC. |
+| **Lost** | The match is resolved and your pick did not win. No payout is available. |
+| **Claimed** | You have already claimed the winnings for this bet. |
+
+---
+
+## Claiming a Winning Single Bet
+
+<Steps>
+  <Step title="Go to My Bets">
+    Click **My Bets** in the main navigation.
+  </Step>
+  <Step title="Open the Bet history tab">
+    Click the **Bet history** tab. Resolved bets appear here, split into **Single bets** and **Multiples** sections.
+  </Step>
+  <Step title="Find your won bet">
+    Look for a single bet card showing the **Won — unclaimed** badge. The card displays the match, your pick (Home / Draw / Away), and your stake in USDC.
+  </Step>
+  <Step title="Click Claim winnings">
+    Click the gold **Claim winnings** button on the card.
+  </Step>
+  <Step title="Confirm in MetaMask">
+    MetaMask opens with a `claimWinnings` transaction. Confirm it. Once the transaction is mined your USDC payout arrives in your wallet and the badge updates to **Claimed**.
+  </Step>
+</Steps>
+
+---
+
+## Claiming a Winning Accumulator
+
+<Steps>
+  <Step title="Go to My Bets">
+    Click **My Bets** in the main navigation.
+  </Step>
+  <Step title="Open the Bet history tab">
+    Click the **Bet history** tab and scroll to the **Multiples** section.
+  </Step>
+  <Step title="Find your won accumulator">
+    Look for an accumulator card showing the **Won — unclaimed** badge. The card lists the number of legs, the combined odds, your stake, and the result of each individual leg.
+  </Step>
+  <Step title="Click Claim winnings">
+    Click the gold **Claim winnings** button on the accumulator card.
+  </Step>
+  <Step title="Confirm in MetaMask">
+    MetaMask opens with a `claimAccumulator` transaction. Confirm it. Your USDC payout — `stake × combined odds` — arrives in your wallet and the badge updates to **Claimed**.
+  </Step>
+</Steps>
+
+<Note>
+  Claiming a single bet and claiming an accumulator each require **one MetaMask transaction** only — there is no prior USDC approval step when claiming.
+</Note>
+
+---
+
+## If Your Bets Don't Appear
+
+Bets are loaded by scanning blockchain event logs. On Arc Testnet this can occasionally take a few seconds longer than expected.
+
+<Tip>
+  Click the **Refresh** button in the top-right of the My Bets page to re-fetch your bet history from the chain. If bets are still missing after refreshing, wait a minute and try again — the Arc RPC processes requests sequentially to stay within rate limits.
+</Tip>
+
+<Warning>
+  Do not submit multiple claim transactions for the same bet. The smart contract will reject any duplicate claim attempt, but the failed transaction will still consume a small amount of gas.
+</Warning>

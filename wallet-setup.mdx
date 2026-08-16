@@ -1,0 +1,83 @@
+---
+title: 'Set Up MetaMask for BlockBet on Arc Testnet'
+sidebarTitle: 'Wallet Setup'
+description: 'How to install MetaMask, add Arc Testnet manually or automatically, and get test USDC so you can start betting on BlockBet right away.'
+---
+
+BlockBet runs entirely on Arc Testnet and requires MetaMask to sign transactions and hold your test USDC. This page covers installation, network configuration, and getting funded — everything you need before placing your first bet.
+
+<Warning>
+  BlockBet is a testnet application. Never connect a mainnet wallet funded with real assets, and never send real cryptocurrency to any Arc Testnet address. All USDC on Arc Testnet is test currency with no monetary value.
+</Warning>
+
+## Set Up Your Wallet
+
+<Steps>
+  <Step title="Install MetaMask">
+    Go to [metamask.io/download](https://metamask.io/download/) and install the browser extension for Chrome, Firefox, Brave, or Edge. Follow the on-screen prompts to create a new wallet or import an existing one, and store your seed phrase somewhere safe.
+
+    <Note>
+      BlockBet only supports MetaMask. Other wallet providers such as Coinbase Wallet or WalletConnect are not supported — the connect flow will not work with them.
+    </Note>
+  </Step>
+  <Step title="Add Arc Testnet to MetaMask">
+    You can add the network in two ways — let BlockBet do it automatically, or add it by hand.
+
+    <Tabs>
+      <Tab title="Automatic (Recommended)">
+        Simply visit the BlockBet app and click **Connect**. If MetaMask does not already have Arc Testnet configured, the app sends a `wallet_addEthereumChain` request automatically. MetaMask shows two prompts — one to add the network and one to switch to it. Approve both and you are ready to go.
+      </Tab>
+      <Tab title="Manual">
+        Open MetaMask, click the network selector at the top, choose **Add a custom network**, and fill in the following values exactly:
+
+        | Field | Value |
+        |-------|-------|
+        | Network name | `Arc Testnet` |
+        | RPC URL | `https://rpc.testnet.arc.io` |
+        | Chain ID | `5042002` |
+        | Currency symbol | `USDC` |
+        | Block explorer URL | `https://testnet.arcscan.app` |
+
+        Save the network and switch to it before connecting to BlockBet.
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Get Test USDC">
+    With your wallet on Arc Testnet, you need test USDC before you can place any bets. Visit the Arc Testnet block explorer at [testnet.arcscan.app](https://testnet.arcscan.app) and look for the faucet link to request test funds to your address.
+
+    The USDC token on Arc Testnet is deployed at:
+
+    ```
+    0x3600000000000000000000000000000000000000
+    ```
+
+    Once the faucet transaction confirms, your USDC balance appears in the BlockBet navbar automatically. You can also import the token address above into MetaMask to see the balance in your wallet directly.
+  </Step>
+  <Step title="Connect to BlockBet">
+    With MetaMask installed, Arc Testnet active, and test USDC in your wallet, click **Connect** in BlockBet. Approve the connection request in MetaMask. Your shortened wallet address and USDC balance appear in the navbar, and you are ready to browse matches and place bets.
+  </Step>
+</Steps>
+
+<Tip>
+  After you connect once, BlockBet saves a reconnect flag under the `bb_wallet` key in your browser's local storage. On your next visit, the app restores your session silently — no need to click Connect again as long as MetaMask still has the account authorised.
+</Tip>
+
+## Network Reference
+
+Use these details any time you need to verify or reconfigure the Arc Testnet connection in MetaMask.
+
+<CodeGroup>
+  ```text Network Details
+  Network name:       Arc Testnet
+  RPC URL:            https://rpc.testnet.arc.io
+  Chain ID:           5042002  (hex: 0x4CEF52)
+  Currency symbol:    USDC
+  Block explorer:     https://testnet.arcscan.app
+  ```
+
+  ```text Contract Addresses
+  USDC token:         0x3600000000000000000000000000000000000000
+  USDC decimals:      6
+  Betting contract:   set via VITE_CONTRACT_ADDRESS (see deployment config)
+  ```
+</CodeGroup>

@@ -1,0 +1,102 @@
+---
+title: "Using the Bet Slip to Place Single Bets"
+sidebarTitle: "Bet Slip"
+description: "Open and manage your bet slip, set stakes with quick buttons or custom amounts, and place single bets with two MetaMask confirmations on Arc Testnet."
+---
+
+The bet slip collects every odds selection you make and lets you set stakes and confirm bets without leaving the Football page. It supports three modes — **Single**, **Multiple**, and **System** — but this page covers Single mode. For combining picks into one bet, see [Accumulators](/betting/accumulators).
+
+---
+
+## Opening and Closing the Panel
+
+As soon as you click an odds box on any match, a **Bet slip** tab appears fixed to the bottom-right corner of the screen. The tab shows a count badge with the number of active picks.
+
+- **Open the panel** — click the Bet slip tab.
+- **Close the panel** — click the **×** button in the panel header. Your picks are preserved; the tab remains visible.
+- **Clear all picks** — click **Clear all** in the panel footer to remove every selection at once.
+
+---
+
+## Single Mode
+
+Single mode places each pick as an independent bet. Every pick gets its own stake, its own potential win calculation, and its own **Place** button.
+
+### Setting a Stake
+
+Each pick card in Single mode contains:
+
+- **Quick-stake buttons** — `$10`, `$20`, `$50`, `$100`. Click one to set that amount instantly.
+- **Custom input field** — type any positive number to set a precise USDC stake.
+- **Potential win** — updates live as you change the stake: `stake × odds = potential win (USDC)`.
+
+### Removing a Pick
+
+Click the **×** button in the top-right corner of any pick card to remove just that selection. The remaining picks are unaffected.
+
+---
+
+## Placing a Single Bet
+
+<Steps>
+  <Step title="Open the bet slip">
+    Click the **Bet slip** tab at the bottom-right of the screen.
+  </Step>
+  <Step title="Confirm you are in Single mode">
+    The **Single** tab at the top of the panel should be active (underlined). If not, click it.
+  </Step>
+  <Step title="Set your stake">
+    For each pick, click a quick-stake button (`$10`, `$20`, `$50`, or `$100`) or type a custom amount in the input field. The **Potential win** line updates immediately.
+  </Step>
+  <Step title="Click Place">
+    Click the **Place** button on the individual pick card to submit that specific bet, or click **Place all** in the panel footer to submit every pick in sequence.
+  </Step>
+  <Step title="Approve USDC in MetaMask">
+    MetaMask opens with the first transaction: a **USDC approval** request. This authorises the BlockBet contract to spend the stake amount from your wallet. Confirm it.
+  </Step>
+  <Step title="Confirm the placeBet transaction">
+    MetaMask opens a second time with the **placeBet** transaction. Confirm it. Once the transaction is mined the pick is removed from the slip and a success notification appears.
+  </Step>
+</Steps>
+
+<Note>
+  Every bet requires exactly **two MetaMask confirmations**: one for the USDC approval and one for the `placeBet` contract call. This is normal ERC-20 behaviour on Arc Testnet — do not close MetaMask between the two prompts.
+</Note>
+
+---
+
+## Place All
+
+The **Place all** button in the panel footer submits every pick in your slip as separate single bets, one after another. Each pick triggers its own pair of MetaMask confirmations (USDC approve + placeBet), so you will approve multiple transactions in sequence.
+
+<Warning>
+  **Place all** processes bets sequentially. Do not close MetaMask or navigate away until all confirmations are complete. If you cancel partway through, only the picks confirmed so far will be placed — the rest remain in the slip.
+</Warning>
+
+---
+
+## The "Syncing to Chain" Warning
+
+Occasionally a pick card shows a **Syncing to chain** notice instead of an active Place button.
+
+This means the match exists in the BlockBet UI but hasn't yet been confirmed on the Arc smart contract. The `Place` button is disabled for that pick until the sync completes.
+
+<Tip>
+  Wait 10–30 seconds and the warning should clear automatically as the chain catches up. You do not need to remove and re-add the pick.
+</Tip>
+
+---
+
+## Modes Overview
+
+<Tabs>
+  <Tab title="Single">
+    Each pick is a separate bet with its own stake and payout. Use Single mode when you want independent bets on one or more matches.
+  </Tab>
+  <Tab title="Multiple">
+    All picks are combined into one accumulator bet. A single stake covers all legs, and odds multiply together. See [Accumulators](/betting/accumulators) for the full guide.
+  </Tab>
+  <Tab title="System">
+    System bets are not yet available. The panel will show a notice if you select this mode. Use Single or Multiple in the meantime.
+  </Tab>
+</Tabs>

@@ -1,0 +1,103 @@
+---
+title: "Bet Types on BlockBet: Singles and Accumulators"
+sidebarTitle: "Bet Types"
+description: "Explore BlockBet's two active bet types — single bets and accumulators — with examples, combined-odds calculations, and a look at what's coming next."
+---
+
+BlockBet currently supports two bet types: **Singles** and **Accumulators** (also called Multiples). Both are settled entirely on-chain using USDC. You select your bet type from the tabs at the top of the Bet Slip panel — Single, Multiple, or System. System bets are not yet available. This page explains how each type works, when to use it, and how combined odds are calculated.
+
+## Singles
+
+A single bet is one prediction on one match. You pick exactly one outcome — **Home win, Draw, or Away win** — and the bet is settled as soon as that match resolves.
+
+- **Prediction options:** Home (enum `1`), Draw (enum `2`), Away (enum `3`)
+- **Stake:** any positive USDC amount
+- **Settlement:** independent — this bet has no connection to any other match
+- **Contract function:** `placeBet(matchId, prediction, amount)`
+
+**Example:** You stake $20 on Home at odds of 2.10. If the home side wins, you receive $42.00 total ($22.00 profit). If the result is a Draw or Away win, you lose your $20 stake.
+
+<Note>
+  Singles are the safest bet type. A single bad result cannot cascade and wipe out winnings from other picks.
+</Note>
+
+## Accumulators (Multiples)
+
+An accumulator combines **two or more picks** across different matches into a single bet. Every single leg must win for the accumulator to pay out. The reward for this extra risk is a multiplied odds figure that can produce large returns from a small stake.
+
+- **Minimum legs:** 2
+- **Maximum legs:** limited by available matches
+- **Combined odds:** the product of every individual leg's decimal odds
+- **Contract function:** `placeAccumulator(matchIds[], predictions[], combinedOddsBps, amount)`
+- **Combined odds on-chain storage:** `combinedOdds × 10000` (basis points), e.g. odds of 6.24 → stored as `62400`
+
+**Combined odds formula:**
+
+```
+combinedOdds = leg1Odds × leg2Odds × leg3Odds × …
+```
+
+**Three-leg accumulator example:**
+
+| Leg | Match | Pick | Odds |
+|---|---|---|---|
+| 1 | Arsenal vs Chelsea | Home (Arsenal) | 1.80 |
+| 2 | Real Madrid vs Atletico | Away (Atletico) | 2.10 |
+| 3 | Bayern vs Dortmund | Home (Bayern) | 1.65 |
+| — | **Combined** | All three must win | **6.24x** |
+
+`1.80 × 2.10 × 1.65 = 6.237 ≈ 6.24`
+
+A $10 stake on this accumulator returns **$62.40** if all three legs win.
+
+<Warning>
+  If even one leg loses, the entire accumulator is lost. There are no partial payouts — all legs must be correct.
+</Warning>
+
+## Singles vs Accumulators at a Glance
+
+<CardGroup cols={2}>
+  <Card title="Single Bet" icon="circle-check">
+    **Best for:** controlled, consistent betting
+
+    - One pick, one match
+    - Lower risk — one result can't cascade
+    - Settled independently and immediately after match resolves
+    - Odds: exactly as displayed on the match card
+    - Claim with `claimWinnings(matchId)`
+  </Card>
+  <Card title="Accumulator" icon="layer-group">
+    **Best for:** chasing higher returns with a smaller stake
+
+    - Two or more picks across multiple matches
+    - Higher risk — every leg must win
+    - Combined odds multiply with each leg added
+    - All matches must finish before payout is available
+    - Claim with `claimAccumulator(accId)`
+  </Card>
+</CardGroup>
+
+## How to Build an Accumulator
+
+<Steps>
+  <Step title="Add picks to your Bet Slip">
+    Click any odds button on the match listings. Each click adds that pick to your Bet Slip. You can add picks from different matches and different leagues.
+  </Step>
+  <Step title="Switch to the Multiple tab">
+    Open the Bet Slip panel and click the **Multiple** tab. You need at least two picks before the placement button becomes active.
+  </Step>
+  <Step title="Review the combined odds">
+    The Bet Slip displays the live combined odds figure and your potential payout (`combinedOdds × stake`). The figure updates automatically each time you add or remove a leg.
+  </Step>
+  <Step title="Enter your stake and place">
+    Type or tap a stake amount (or choose a quick-stake button), then click **Place multiple**. Confirm the USDC approval and the accumulator transaction in MetaMask.
+  </Step>
+</Steps>
+
+## System Bets
+
+<Accordion title="System bets — coming soon">
+  System bets (e.g. "any 3 of 5 correct") let you win partial returns even if some legs lose. This bet type requires combination logic that has not yet been built into BlockBet. The **System** tab is visible in the Bet Slip panel but will show a "not available yet" message if selected.
+
+  Watch the BlockBet changelog for updates on when System bets go live.
+</Accordion>

@@ -1,0 +1,77 @@
+---
+title: "League Table: Live Standings for All Six Leagues"
+sidebarTitle: "League Table"
+description: "Track live virtual standings across all six BlockBet leagues — positions, points, and goal difference update automatically as each simulated match finishes."
+---
+
+The League Table page gives you a live snapshot of where every club stands in their competition. Navigate there by clicking **League Table** in the main navigation. The standings update automatically as each virtual match finishes — you never need to manually refresh the page to see the latest positions.
+
+<Note>
+  The League Table reflects **completed virtual matches only**. It has no connection to real-world football standings or results. If a league has not yet produced any finished matches, the table shows a placeholder message and fills in as results arrive.
+</Note>
+
+## Switching between leagues
+
+Six tab buttons sit above the table — one for each competition. Click a tab to load that league's standings instantly.
+
+| Tab | League | Clubs |
+|---|---|---|
+| 🏴 | Premier League | 20 |
+| 🇪🇸 | La Liga | 20 |
+| 🇮🇹 | Serie A | 20 |
+| 🇩🇪 | Bundesliga | 18 |
+| 🇫🇷 | Ligue 1 | 18 |
+| 🇸🇦 | Saudi Pro League | 18 |
+
+## Understanding the table columns
+
+Each row in the table represents one club. The columns read left to right as follows:
+
+| Column | Full name | What it means |
+|---|---|---|
+| **#** | Position | The club's current league rank, sorted by points then goal difference |
+| **Club** | Club name | Club badge and name |
+| **P** | Played | Total virtual matches completed |
+| **W** | Won | Matches won |
+| **D** | Drawn | Matches drawn |
+| **L** | Lost | Matches lost |
+| **GF** | Goals For | Total goals scored |
+| **GA** | Goals Against | Total goals conceded |
+| **GD** | Goal Difference | GF minus GA; displayed with a `+` prefix when positive |
+| **Pts** | Points | 3 for a win, 1 for a draw, 0 for a loss |
+
+## Highlighted zones
+
+Two zones are colour-coded in the table to show promotion and relegation stakes at a glance:
+
+<CardGroup cols={2}>
+  <Card title="Top 4 — Qualification Zone" icon="trophy">
+    The top four rows are highlighted in **gold**. These positions represent the leading clubs in the current virtual standings.
+  </Card>
+  <Card title="Bottom 3 — Relegation Zone" icon="arrow-down">
+    The bottom three rows are highlighted in **red**. These positions mark the clubs at risk in the current virtual season.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Before placing a bet, check where both clubs sit in the table. A club in the top four typically carries higher overall and form ratings than one in the relegation zone — which flows directly into the odds the engine offers.
+</Tip>
+
+## How standings update
+
+The League Table subscribes to the same standings module that the match simulation engine writes to. Every time a virtual match reaches full time, the engine posts the result and the table recalculates immediately — position, points, goal difference, and all column values refresh in place.
+
+<Accordion title="What happens when a league has no completed matches yet?">
+  The table shows an empty-state message: *"No matches completed yet in [League]. The table fills in as virtual matches finish."* This is expected behaviour at startup or after a reset. Give the engine a moment to run its first batch of fixtures and the standings will populate automatically.
+</Accordion>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Match History" icon="clock-rotate-left" href="/leagues/match-history">
+    Drill into individual match stats and event timelines for the last 150 finished fixtures.
+  </Card>
+  <Card title="Leagues Overview" icon="flag" href="/leagues/overview">
+    Learn about all six leagues, club ratings, and how the simulation engine works.
+  </Card>
+</CardGroup>

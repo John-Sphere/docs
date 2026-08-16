@@ -1,0 +1,92 @@
+---
+title: "Browsing Football Matches on BlockBet"
+sidebarTitle: "Browse Matches"
+description: "Learn how to navigate the Football page, filter matches by league or status, read match cards, and select odds to add picks to your bet slip."
+---
+
+The Football page is your starting point for every bet. It lists all upcoming and live matches grouped by league, shows real-time odds drawn from club form data, and lets you add picks to your bet slip with a single click.
+
+## The Match Grid
+
+Matches are displayed in a card grid, organised by league. Each league appears under its own heading so you can scan across competitions at a glance. At the top of the page a hero banner shows two live counters — the total number of matches available today and how many are currently in play.
+
+### What Each Match Card Shows
+
+Every match card contains:
+
+- **Team names and club badges** — home team on the left, away team on the right.
+- **Status pill** — a colour-coded label in the top-right corner of the card (see [Match Statuses](#match-statuses) below).
+- **Odds row** — three clickable boxes labelled **Home**, **Draw**, and **Away**, each showing the current decimal odds for that outcome.
+
+When odds are unavailable (match not yet priced) a dash (`—`) is shown in the odds box instead of a number.
+
+---
+
+## Filtering Matches
+
+Use the filter controls at the top of the page to narrow down what you see.
+
+<CardGroup cols={3}>
+  <Card title="All Matches" icon="list">
+    The default view. Shows every upcoming and live match across all leagues.
+  </Card>
+  <Card title="Live" icon="signal-stream">
+    Activated by the **Live** filter (URL: `?live=1`). Shows only matches currently in `first_half`, `halftime`, or `second_half` status.
+  </Card>
+  <Card title="Hot" icon="fire">
+    Activated by the **Hot** filter (URL: `?hot=1`). Shows the top 12 matches ranked by total USDC staked across all three outcome pools.
+  </Card>
+</CardGroup>
+
+You can also click a **league button** to add a league filter (URL: `?league=premier-league`). League and status filters work together — for example, Live + a specific league shows only live matches in that competition.
+
+<Tip>
+  The Hot tab is a quick way to find the most actively bet matches. Pools grow as real bets come in, so early in the day the list may look sparse — check back around kickoff time.
+</Tip>
+
+---
+
+## Match Statuses
+
+The status pill on each card tells you exactly where a match is in its lifecycle.
+
+| Status pill | What it means |
+|---|---|
+| **Betting open** | The match hasn't kicked off yet. Odds are live and you can place bets. |
+| **● Live 35'** | The match is in progress. The number shows the current minute. Betting may still be open depending on the contract's configuration. |
+| **Halftime** | The match is at the interval between the two halves. |
+| **`2 – 1`** (score) | The match has finished. The final score is displayed. Odds boxes are hidden — you can no longer bet on this match. |
+
+<Note>
+  Finished matches no longer show odds boxes. If you want to bet on a match, look for the **Betting open** pill or a live minute indicator.
+</Note>
+
+---
+
+## Selecting Odds and Adding Picks
+
+Clicking an odds box on any open or live match adds that pick to your bet slip.
+
+<Steps>
+  <Step title="Find a match">
+    Scroll the grid or use a filter to locate the match you want to bet on.
+  </Step>
+  <Step title="Choose an outcome">
+    Click **Home**, **Draw**, or **Away** in the odds row at the bottom of the card. The box highlights in **gold** to confirm your selection is active.
+  </Step>
+  <Step title="Check your bet slip">
+    A **Bet slip** tab appears in the bottom-right corner of the screen showing the number of picks you have. Click it to open the full panel and set your stake.
+  </Step>
+</Steps>
+
+<Tip>
+  You can add picks from multiple different matches in the same session. Mix and match leagues and competitions freely — either place them as individual single bets or combine them into an accumulator.
+</Tip>
+
+### Changing or Removing a Selection
+
+To swap your pick on a match, click a different odds box on the same card — the gold highlight moves to your new selection. To remove a pick entirely, open the bet slip and click the **×** next to that pick.
+
+<Warning>
+  You can only have one active selection per match. Clicking a second outcome box on the same match replaces your previous pick for that match, it does not add a second selection.
+</Warning>

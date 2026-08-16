@@ -1,47 +1,67 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: 'Get Started with BlockBet in Minutes'
+sidebarTitle: 'Quick Start'
+description: 'A step-by-step guide to connecting your MetaMask wallet, finding a match across six leagues, and placing your first USDC bet on BlockBet.'
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+This guide walks you through everything from connecting your wallet to collecting your first on-chain payout. The whole process takes under five minutes once MetaMask is installed and funded with test USDC.
 
 ## Prerequisites
 
-Before you begin, you must have:
+Before you begin, make sure you have the following ready:
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
+- **MetaMask installed** in your browser. If you haven't set it up yet, see the [Wallet Setup](/wallet-setup) guide.
+- **Arc Testnet added** to MetaMask — BlockBet will prompt you to add it automatically on first connect, or you can add it manually beforehand.
+- **Test USDC in your wallet** — grab some from the Arc Testnet faucet via [testnet.arcscan.app](https://testnet.arcscan.app) before placing a bet.
 
-## Get started
+## Place Your First Bet
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
-
-    ```bash
-    npm install your-package
-    ```
+  <Step title="Connect Your Wallet">
+    Click the **Connect** button in the top navigation bar. MetaMask opens and asks you to approve the connection. If your wallet is not yet on Arc Testnet, BlockBet automatically calls `wallet_addEthereumChain` and prompts you to switch — approve both the add and switch requests to continue.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+  <Step title="Browse Matches">
+    You land on the main **Football** page, which lists all active matches grouped by league. Use the filter controls to narrow the view:
 
-    ```bash
-    your-cli init
-    ```
+    - **League** — filter to a single competition (Premier League, La Liga, Serie A, Bundesliga, Ligue 1, or Saudi Pro League).
+    - **Live** — show only matches currently in the first half, half-time, or second half.
+    - **Hot** — surface the twelve matches with the most USDC staked across all three outcome pools.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+  <Step title="Pick Your Selection">
+    Find the match you want and click one of the three odds boxes — **Home**, **Draw**, or **Away**. The box highlights to confirm your selection, and the Bet Slip panel slides open on the right. Click the same box again to remove the pick, or click a different outcome on the same match to swap it.
+  </Step>
+  <Step title="Set Your Stake in the Bet Slip">
+    In the Bet Slip, use the quick-stake buttons to set your wager:
 
-    ```bash
-    your-cli start
-    ```
+    | Button | Stake |
+    |--------|-------|
+    | `$10`  | 10 USDC |
+    | `$20`  | 20 USDC |
+    | `$50`  | 50 USDC |
+    | `$100` | 100 USDC |
+
+    You can also type any custom amount directly into the input field. The **Potential win** figure updates in real time — it equals your stake multiplied by the displayed decimal odds.
+  </Step>
+  <Step title="Place the Bet">
+    Click **Place** on the individual selection, or **Place all** to submit every pick in your slip at once. Two MetaMask prompts appear in sequence:
+
+    1. **USDC approval** — authorises the betting contract to spend your stake amount.
+    2. **placeBet transaction** — records your prediction and stake on-chain.
+
+    Confirm both. Once the second transaction is mined, BlockBet shows a success toast and removes the selection from your slip.
+  </Step>
+  <Step title="Track Your Bet in My Bets">
+    Navigate to **My Bets** from the sidebar or mobile tab bar. The page reads your bet history directly from the contract event log and displays all open and resolved bets, split across the **Open bet** and **Bet history** tabs. Hit **Refresh** at any time to pull the latest state from the chain.
+  </Step>
+  <Step title="Claim Your Winnings">
+    Once a match resolves, any winning bets show a **Claim winnings** button. Click it and confirm the MetaMask transaction — the contract transfers your USDC payout directly to your wallet. The bet moves to **Bet history** with a **Claimed** status.
   </Step>
 </Steps>
 
 <Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
-
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
+  You can add picks from several different matches before tapping Place. Switch the Bet Slip to **Multiple** mode to combine them into an accumulator — your combined odds multiply with each leg, and a single on-chain transaction covers the whole slip. You need at least two picks to place a multiple.
 </Tip>
+
+<Note>
+  Two MetaMask prompts are completely normal and expected every time you place a bet. The first approves the USDC contract to transfer your stake; the second calls `placeBet` (or `placeAccumulator`) on the BlockBet contract. Both must be confirmed for the bet to register on-chain.
+</Note>
