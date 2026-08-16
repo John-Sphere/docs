@@ -53,7 +53,7 @@ Most problems on BlockBet fall into one of a few categories: the wrong network i
     MetaMask sometimes queues a connection request without surfacing a popup. Click the MetaMask extension icon to see if a pending **Connect** or **Switch network** request is waiting for your approval.
 
     **4. Reload the page**
-    BlockBet stores your connection state in `localStorage` under the key `bb_wallet`. A stale entry can cause the app to attempt a silent reconnect that fails without showing an error. A full page reload clears the in-flight state and triggers a clean reconnect attempt.
+    BlockBet remembers your wallet session between visits. If that saved session has become stale, the app may attempt a silent reconnect that fails without showing an error. A full page reload clears the in-flight state and triggers a clean reconnect attempt.
 
     **5. Disconnect and reconnect in MetaMask**
     In MetaMask, go to the connected sites list (three-dot menu → **Connected sites**), remove BlockBet, then click **Connect wallet** again in the app.
@@ -69,7 +69,7 @@ Most problems on BlockBet fall into one of a few categories: the wrong network i
     The most common reason. Your USDC balance must cover the full stake amount. Check the balance shown in the BlockBet header. If it reads `0.00`, use the Arc Testnet faucet to obtain test USDC before trying again.
 
     **Transaction rejected by you**
-    If you clicked **Reject** on either of the two MetaMask popups (the USDC approval or the placeBet call), the bet is cancelled. No funds are lost. Open your bet slip again and click **Place** when you're ready to confirm both popups.
+    If you clicked **Reject** on either of the two MetaMask popups (the USDC approval or the Place Bet confirmation), the bet is cancelled. No funds are lost. Open your bet slip again and click **Place** when you're ready to confirm both popups.
 
     **Network or RPC error**
     Arc Testnet's public RPC can occasionally return errors during congestion. Wait a few seconds and try again. If the error persists, check whether https://testnet.arcscan.app is reachable — if the explorer is also down, the network may be temporarily unavailable.
@@ -78,7 +78,7 @@ Most problems on BlockBet fall into one of a few categories: the wrong network i
     The Place button is disabled while a match shows **"Syncing to chain"**. Wait 30–60 seconds for the match to be recorded on-chain, then try again.
 
     <Tip>
-      After a failed bet, your USDC balance is unchanged — the approval transaction only authorises the spend; funds only move when the `placeBet` transaction succeeds.
+      After a failed bet, your USDC balance is unchanged — the approval transaction only authorises the spend; funds only move when the Place Bet transaction succeeds.
     </Tip>
   </Accordion>
 
@@ -103,7 +103,7 @@ Most problems on BlockBet fall into one of a few categories: the wrong network i
     My Bets requires an active wallet connection. If you see "Connect your wallet to see your bets", click **Connect wallet** and approve the MetaMask prompt.
 
     **Data is still loading from the chain**
-    The app scans up to 20,000 blocks of history in 1,000-block chunks, one chunk at a time. While this is running, the page shows "Loading your bets from the chain…". This is normal — leave the page open and it will complete. Do not navigate away mid-load.
+    The app works through your bet history in smaller passes, scanning backward from the most recent block. Each pass completes before the next begins, so the process takes several seconds. While this is running, the page shows "Loading your bets from the chain…". This is normal — leave the page open and it will complete. Do not navigate away mid-load.
 
     **Bets are not visible yet**
     If you placed a bet very recently, the transaction may not have been included in a confirmed block yet. Wait 30 seconds and click **Refresh**.
@@ -112,7 +112,7 @@ Most problems on BlockBet fall into one of a few categories: the wrong network i
     Bet history is filtered to the currently connected address. If you switched accounts in MetaMask, the page shows bets for the new account only. Switch back to the address you used when placing bets.
 
     **Transient RPC error during load**
-    Occasionally a chunk query fails silently. Click the **Refresh** button in the top-right of the My Bets page to retry the full load.
+    Occasionally a request to the Arc RPC fails silently mid-load. Click the **Refresh** button in the top-right of the My Bets page to retry the full load.
   </Accordion>
 
   <Accordion title="Claimed winnings are not showing in my wallet">

@@ -1,5 +1,5 @@
 ---
-title: "Bet Types on BlockBet: Singles and Accumulators"
+title: "BlockBet Bet Types: Singles and Accumulators Explained"
 sidebarTitle: "Bet Types"
 description: "Explore BlockBet's two active bet types — single bets and accumulators — with examples, combined-odds calculations, and a look at what's coming next."
 ---
@@ -29,7 +29,7 @@ An accumulator combines **two or more picks** across different matches into a si
 - **Maximum legs:** limited by available matches
 - **Combined odds:** the product of every individual leg's decimal odds
 - **Contract function:** `placeAccumulator(matchIds[], predictions[], combinedOddsBps, amount)`
-- **Combined odds on-chain storage:** `combinedOdds × 10000` (basis points), e.g. odds of 6.24 → stored as `62400`
+- **Combined odds on-chain storage:** `combinedOdds × 10000` (basis points), e.g. odds of 6.237 → stored as `62370`
 
 **Combined odds formula:**
 
@@ -44,11 +44,13 @@ combinedOdds = leg1Odds × leg2Odds × leg3Odds × …
 | 1 | Arsenal vs Chelsea | Home (Arsenal) | 1.80 |
 | 2 | Real Madrid vs Atletico | Away (Atletico) | 2.10 |
 | 3 | Bayern vs Dortmund | Home (Bayern) | 1.65 |
-| — | **Combined** | All three must win | **6.24x** |
+| — | **Combined** | All three must win | **6.237x** |
 
-`1.80 × 2.10 × 1.65 = 6.237 ≈ 6.24`
+`1.80 × 2.10 × 1.65 = 6.237`
 
-A $10 stake on this accumulator returns **$62.40** if all three legs win.
+`combinedOddsBps = Math.round(6.237 × 10000) = 62370`
+
+A $10 stake on this accumulator returns **$62.37** if all three legs win.
 
 <Warning>
   If even one leg loses, the entire accumulator is lost. There are no partial payouts — all legs must be correct.

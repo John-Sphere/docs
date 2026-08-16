@@ -105,9 +105,9 @@ BlockBet is a decentralised football betting DApp running on Arc Testnet. Whethe
   </Accordion>
 
   <Accordion title="Why is My Bets page loading slowly?">
-    My Bets reads your entire bet history directly from the **Arc Testnet blockchain event log**. To stay within the RPC's request limits, the app queries the chain in chunks of 1,000 blocks at a time, looking back up to 20,000 blocks. It also sends these chunk queries **one at a time** rather than all at once, because the Arc public RPC rate-limits burst requests.
+    My Bets reads your entire bet history directly from the **Arc Testnet blockchain event log**. Rather than requesting the entire chain history in one go — which the Arc public RPC does not allow — the app works through the history in smaller passes, scanning backward from the most recent block. Each pass completes before the next begins, because the Arc RPC will drop requests if too many are fired at the same time.
 
-    This means loading can take several seconds, especially if you have many bets spread across a lot of blocks. This is expected behaviour — the page will populate as each chunk completes. Click **Refresh** to manually re-trigger the load at any time.
+    This means loading can take several seconds, especially if you have many bets or placed them a while ago. This is expected behaviour — the page will populate as it progresses. Click **Refresh** to manually re-trigger the load at any time.
 
     <Tip>
       The loading message "Loading your bets from the chain…" means the process is active. Leave the page open and it will finish.
