@@ -34,6 +34,7 @@
             "group": "Placing Bets",
             "pages": [
               "betting/browsing-matches",
+              "betting/match-detail",
               "betting/bet-slip",
               "betting/accumulators",
               "betting/claiming-winnings"

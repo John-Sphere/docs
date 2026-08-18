@@ -1,0 +1,95 @@
+---
+title: "Open the Match Detail Page and Preview Extra Markets"
+sidebarTitle: "Match Detail"
+description: "Open a match's detail page from the Football grid to compare club strengths side by side and preview upcoming Both Teams to Score and Over/Under goal markets."
+---
+
+Every match on the Football page has a dedicated detail page at `/match/:matchId`. It shows the same **Home / Draw / Away** odds you see on the match card, adds a **club comparison** panel of the two sides' underlying ratings, and previews additional markets — **Both Teams to Score** and **Total Goals Over/Under** — that will become bet-able once on-chain support ships.
+
+## Opening a Match Detail Page
+
+You reach the detail page directly from the match grid.
+
+<Steps>
+  <Step title="Find a match on the Football page">
+    Browse or filter the grid as described in [Browse Matches](/betting/browsing-matches).
+  </Step>
+  <Step title="Click the team names">
+    In the match row, click the **home team vs away team** label. The names act as a link and take you to `/match/<matchId>`.
+  </Step>
+  <Step title="Return to the grid">
+    Use the **← Back** button at the top of the detail page to go back to the Football page. Your bet slip picks are preserved.
+  </Step>
+</Steps>
+
+<Note>
+  Only the team-name area is a link. Clicking an odds box on the match row still adds the pick to your bet slip without navigating away.
+</Note>
+
+## What the Detail Page Shows
+
+The page is laid out in three sections, top to bottom.
+
+### Header
+
+The header shows both club badges, both team names, the **league name**, and either a **vs** label for an upcoming or live match or the **final score** if the match has finished.
+
+### Match winner odds
+
+For matches that haven't finished, the detail page repeats the **Home / Draw / Away** odds row so you can add a pick without going back to the grid. Clicking an odds box behaves exactly the same as on the Football page — it adds (or replaces) your selection for that match in the bet slip. A gold highlight shows which side you've picked.
+
+If a match is already finished, the odds row is hidden.
+
+### Club comparison
+
+The **Club comparison** panel shows five ratings side by side for the home and away teams:
+
+| Row | What it represents |
+|---|---|
+| **Attack** | Attacking strength — drives expected goals scored. |
+| **Midfield** | Midfield control — feeds attack and shields defence. |
+| **Defence** | Defensive strength — drives expected goals conceded. |
+| **Goalkeeping** | Shot-stopping ability — dampens the opponent's expected goals. |
+| **Form** | Recent results trend, used by the odds engine as a short-term adjustment. |
+
+Each row is drawn as two horizontal bars that share a fixed width. The home team's bar grows to the left and the away team's bar grows to the right, both scaled to the ratio between the two ratings — so a longer home bar means the home team is stronger on that dimension. The raw numeric rating appears on the outer edge of each bar.
+
+<Tip>
+  The ratings feeding this panel are the same ones the odds engine uses to price the match. See [Odds](/how-it-works/odds-explained) for how club ratings translate into Home / Draw / Away prices.
+</Tip>
+
+## Preview-Only Markets
+
+Below the main odds and comparison, upcoming matches show a **More markets** section that previews two extra market types.
+
+<Warning>
+  These markets are display-only. The banner on the page reads *"Preview only — on-chain betting for these markets is coming soon."* Clicking a preview odds box does **not** add anything to your bet slip and does **not** submit a transaction — nothing is settled on-chain for these markets yet.
+</Warning>
+
+### Both Teams to Score (BTTS)
+
+BTTS is a Yes/No market on whether **both** the home and away sides find the net at least once.
+
+- **Yes** — both teams score one or more goals.
+- **No** — at least one team is kept off the scoresheet (a clean sheet either way).
+
+The odds are calculated from the two clubs' expected-goals estimates using a simple Poisson goal model, with the standard 5.5% house margin applied on top (the same margin used across Home / Draw / Away — see [Odds](/how-it-works/odds-explained)).
+
+### Total Goals Over/Under
+
+Over/Under is priced on three goal lines: **1.5**, **2.5**, and **3.5**. Each line has an **Over** and an **Under** price:
+
+- **Over 2.5** — the match finishes with 3 or more total goals.
+- **Under 2.5** — the match finishes with 2 or fewer total goals.
+
+The same logic applies to the 1.5 and 3.5 lines. Prices are derived from the combined expected-goals total for both sides, again through the Poisson model with the 5.5% margin.
+
+## When You Can Bet These Markets
+
+BTTS and Over/Under are **not live for real betting yet**. The `BlockBet` smart contract's `placeBet` function only accepts three prediction values today — Home (`1`), Draw (`2`), and Away (`3`) — as documented in [Bet Types](/how-it-works/bet-types). Additional prediction types require a contract change, so BTTS and Over/Under selections cannot currently be placed, staked, or claimed on-chain.
+
+For now, treat the preview as a look at what pricing on these markets will look like. Watch the changelog for the release that turns the preview on for real bets.
+
+<Note>
+  If a match has finished, the **More markets** section is hidden — you'll only see the header (with final score) and the club comparison.
+</Note>
