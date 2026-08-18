@@ -96,10 +96,23 @@ A $10 stake on this accumulator returns **$62.37** if all three legs win.
   </Step>
 </Steps>
 
-## System Bets
+## Coming Soon
+
+BlockBet's contract currently only understands the three Home / Draw / Away prediction values. A few additional markets are visible in the UI but can't be bet on-chain yet.
 
 <Accordion title="System bets — coming soon">
   System bets (e.g. "any 3 of 5 correct") let you win partial returns even if some legs lose. This bet type requires combination logic that has not yet been built into BlockBet. The **System** tab is visible in the Bet Slip panel but will show a "not available yet" message if selected.
 
   Watch the BlockBet changelog for updates on when System bets go live.
+</Accordion>
+
+<Accordion title="Both Teams to Score and Over/Under — preview only">
+  The [match detail page](/betting/match-detail) previews two extra markets for every upcoming match:
+
+  - **Both Teams to Score** — Yes / No on whether both sides find the net.
+  - **Total Goals Over/Under** — priced on the 1.5, 2.5, and 3.5 goal lines.
+
+  These markets are display-only right now. The `placeBet` function on the `BlockBet` contract still only accepts predictions `1` (Home), `2` (Draw), and `3` (Away), so clicking a preview price does **not** add anything to your bet slip and does **not** settle on-chain. The detail page shows a "Preview only — on-chain betting for these markets is coming soon" banner above the section.
+
+  Watch the BlockBet changelog for the release that turns these markets on for real bets.
 </Accordion>
