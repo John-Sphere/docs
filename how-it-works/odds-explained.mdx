@@ -1,12 +1,12 @@
 ---
-title: "Understanding BlockBet Odds: Margin and Pool Shifts"
+title: "Understanding BlockBet Odds: Estimated and Live Pool Modes"
 sidebarTitle: "Odds"
-description: "Understand decimal odds, how club ratings power BlockBet's probability model, the 5.5% house margin, and how USDC pool activity shifts live odds."
+description: "Understand decimal odds, the ratings-based estimate BlockBet shows before real bets arrive, and the pool-derived live odds that take over once USDC is staked."
 ---
 
-BlockBet uses **decimal odds** throughout — the same format used by most European sportsbooks. Before each virtual match kicks off, the odds engine reads both clubs' ratings, runs a probability model, applies a house margin, and then adjusts further as real USDC flows into the betting pools. This page explains each of those steps so you always know exactly what a price means and where it comes from.
+BlockBet uses **decimal odds** throughout — the same format used by most European sportsbooks. Each match row shows odds in one of two modes: an **estimated** price derived from club ratings before any USDC has been staked, or a **live** price derived directly from the on-chain pools once real bets are in. This page explains both modes, the exact formulas, and how to tell which one you're looking at.
 
-## Reading Decimal Odds
+## Reading decimal odds
 
 A decimal odds figure tells you the **total return per $1 staked**, including your original stake back.
 
@@ -16,13 +16,26 @@ A decimal odds figure tells you the **total return per $1 staked**, including yo
 
 > **Formula:** `Payout = Stake × Decimal Odds`
 
-## How Odds Are Calculated
+## The two odds modes
 
-### Step 1 — Club Strength Scores
+Every match card shows a short caption directly under the Home/Draw/Away odds row that tells you which mode is active:
+
+| Caption | Meaning |
+|---|---|
+| **Est. odds — updates once real bets come in** | No USDC has been staked on any outcome yet. The displayed price is a ratings-based estimate with a house margin applied. |
+| **Live odds — reflects real USDC staked so far** | At least one outcome has real money in the pool. The displayed price is derived directly from the on-chain USDC pools. |
+
+The switch happens **per match**, as soon as the total staked across Home, Draw, and Away is greater than zero. From that point on, the numbers you see are the same numbers the contract uses to size payouts.
+
+## Estimated odds (pre-pool)
+
+Before any bets have been placed on a match, BlockBet shows a ratings-based estimate so you have something to react to. This price is computed off-chain from club data and includes the house margin.
+
+### Step 1 — Club strength scores
 
 Each club has eight ratings: attack, midfield, defence, goalkeeping, overall, form, homeAdvantage, and awayPerformance. The engine combines these into a single **strength score** for each side, applying the home or away modifier as appropriate.
 
-### Step 2 — Raw Win Probabilities
+### Step 2 — Raw win probabilities
 
 The two strength scores are compared to produce raw home and away win probabilities:
 
@@ -31,7 +44,7 @@ rawHome = homeStrength / (homeStrength + awayStrength)
 rawAway = awayStrength / (homeStrength + awayStrength)
 ```
 
-### Step 3 — Draw Probability
+### Step 3 — Draw probability
 
 Football has a meaningful draw rate. BlockBet models this with a formula that reflects a real-world base draw rate of **26–28%** and increases it when the two sides are closely matched:
 
@@ -48,13 +61,13 @@ homeProb = rawHome × (1 − drawProb)
 awayProb = rawAway × (1 − drawProb)
 ```
 
-### Step 4 — House Margin (5.5%)
+### Step 4 — House margin (5.5%)
 
 Fair odds (1 ÷ probability) are reduced by the **5.5% house margin** to produce the displayed price:
 
 ```
-fairOdds        = 1 / probability
-displayedOdds   = fairOdds × (1 − 0.055)
+fairOdds       = 1 / probability
+estimatedOdds  = fairOdds × (1 − 0.055)
 ```
 
 **Worked example — Home probability 55%:**
@@ -64,40 +77,59 @@ displayedOdds   = fairOdds × (1 − 0.055)
 | Fair odds | 1 ÷ 0.55 | 1.818 |
 | Apply 5.5% margin | 1.818 × 0.945 | **1.72** |
 
-The sum of all three implied probabilities (after margin) exceeds 100%, forming the **~105.5% book** that covers BlockBet's operating costs.
-
-## Pool Influence on Odds
-
-Once bets start flowing in, odds shift toward a **parimutuel distribution** based on actual USDC in each outcome's pool:
-
-```
-poolOdds(side) = totalPool × (1 − margin) / poolForThatSide
-```
-
-This means:
-
-- A heavily backed Home side will see its odds **shorten** (more money chasing the same pool).
-- The Draw and Away prices will **lengthen** as their pools become relatively smaller.
-- Odds can change **right up until kick-off**. The price you see when you place your bet is the price locked into your on-chain record.
+The sum of all three implied probabilities (after margin) exceeds 100%, forming the **~105.5% book** that would cover BlockBet's operating costs if the estimate held all the way through settlement.
 
 <Note>
-  Once a match moves from `betting` to `first_half`, no new bets are accepted and odds are frozen.
+  The estimate is only shown while no real USDC has been staked on the match. As soon as the first bet lands, the display switches to the Live pool-derived odds below and the ratings-based number is no longer used.
 </Note>
 
-## Example Match Odds
+## Live pool-derived odds (post-pool)
 
-The table below shows how a typical match might look when two evenly matched clubs face off:
+Once real money is in the pools, BlockBet stops showing the ratings-based estimate for any outcome that has a pool, and instead displays the **parimutuel price**: the actual multiplier that outcome's pool would pay right now if the match ended in its favour.
 
-| Outcome | Probability | Fair Odds | After 5.5% Margin |
-|---|---|---|---|
-| Home Win | 42% | 2.38 | **2.25** |
-| Draw | 27% | 3.70 | **3.50** |
-| Away Win | 31% | 3.23 | **3.05** |
+### Formula
 
-<Tip>
-  The Draw price is often the most generous relative to its true probability. Closely matched clubs produce draw probabilities toward the upper end of the 10–35% range, which can make the Draw a value pick.
-</Tip>
+For each side (Home / Draw / Away):
+
+```
+totalPool  = poolHome + poolDraw + poolAway
+poolOdds   = totalPool / sidePool
+```
+
+No house margin is added on top of this figure. The multiplier is the raw pool ratio — winners split the entire pot in proportion to their stake, which is exactly what the on-chain contract does at settlement.
+
+### Worked example
+
+Suppose the pools currently hold:
+
+- Home: 600 USDC
+- Draw: 200 USDC
+- Away: 200 USDC
+- **Total: 1,000 USDC**
+
+| Outcome | Pool | Live odds |
+|---|---|---|
+| Home | 600 | 1,000 ÷ 600 = **1.67** |
+| Draw | 200 | 1,000 ÷ 200 = **5.00** |
+| Away | 200 | 1,000 ÷ 200 = **5.00** |
+
+If someone then stakes another 400 USDC on Home, the Home pool rises to 1,000 and the total rises to 1,400 — Home shortens to 1.40, and Draw and Away both drift out to 7.00. Odds can move like this **right up until kick-off**.
+
+### Mixed pools
+
+If one or two sides still have no USDC staked, only the sides with a pool switch to Live pricing. Any side with an empty pool keeps its ratings-based estimate until the first bet on that outcome lands. The Live/Est. caption reflects the match as a whole — as soon as *any* side has a pool, the row is labelled **Live**.
+
+<Note>
+  Once a match moves from `betting` to `first_half`, no new bets are accepted and the pool ratios — and therefore the odds — are frozen.
+</Note>
+
+## Which price actually pays you out
+
+- **Single bets** settle against the **final pool ratio** at match resolution, not the odds shown when you clicked. If more money piles onto your side after you bet, your payout multiplier shrinks; if money piles onto the other sides, it grows.
+- **Accumulators (multiples)** lock in the odds displayed at the moment you place the bet. Later pool movement does not change the combined price stored on-chain.
+
+See [Payouts](/how-it-works/payouts) for the exact claim mechanics.
 
 <Warning>
-  Odds displayed in the UI already include the house margin. Do not add a further margin calculation when estimating your potential payout — just multiply your stake by the displayed odds.
+  Odds displayed in the UI are the live figure whenever a pool exists. Do not add a further margin calculation when estimating your potential payout — just multiply your stake by the displayed odds, and remember that for singles the final settlement price can differ from the price shown at placement.
 </Warning>

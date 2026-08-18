@@ -17,8 +17,24 @@ Every match card contains:
 - **Team names and club badges** — home team on the left, away team on the right.
 - **Status pill** — a colour-coded label in the top-right corner of the card (see [Match Statuses](#match-statuses) below).
 - **Odds row** — three clickable boxes labelled **Home**, **Draw**, and **Away**, each showing the current decimal odds for that outcome.
+- **Odds caption** — a short line directly below the odds row that tells you where those numbers come from (see [Live vs. Estimated odds](#live-vs-estimated-odds) below).
 
 When odds are unavailable (match not yet priced) a dash (`—`) is shown in the odds box instead of a number.
+
+### Live vs. Estimated odds
+
+The caption under each odds row is one of two labels:
+
+| Caption | What it means |
+|---|---|
+| **Live odds — reflects real USDC staked so far** | At least one outcome has USDC in its on-chain pool. The prices you see are derived directly from those pool amounts and move as more bets come in. |
+| **Est. odds — updates once real bets come in** | No bets have been placed on this match yet. The prices you see are a ratings-based estimate that will be replaced as soon as the first USDC is staked. |
+
+Every match starts in **Est.** mode and flips to **Live** the moment the first bet lands on any outcome. For a full breakdown of the two formulas, see [Odds](/how-it-works/odds-explained).
+
+<Note>
+  Because Live odds move with the pools, the price you clicked isn't necessarily the price that settles your bet. Single bets pay out at the final pool ratio; accumulators lock in the odds shown at placement. See [Payouts](/how-it-works/payouts) for the details.
+</Note>
 
 ---
 
